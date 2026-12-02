@@ -18,6 +18,7 @@ export default function LoginPage() {
   const [view, setView] = useState<View>("sign-in");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [openingDashboard, setOpeningDashboard] = useState(false);
   const [sentTo, setSentTo] = useState("");
   const [lockRemaining, setLockRemaining] = useState(0);
   const attemptsRef = useRef(0);
@@ -88,13 +89,17 @@ export default function LoginPage() {
 
     setBusy(true);
     setError("");
-    const { error: signInError } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-    });
-    setBusy(false);
+    let signInError;
+    try {
+      ({ error: signInError } = await supabase.auth.signInWithPassword({ email, password }));
+    } catch {
+      setError("Could not reach the sign-in service. Please try again.");
+      setBusy(false);
+      return;
+    }
 
     if (signInError) {
+      setBusy(false);
       attemptsRef.current += 1;
       if (attemptsRef.current >= MAX_ATTEMPTS) {
         setLockRemaining(LOCK_SECONDS);
@@ -106,6 +111,7 @@ export default function LoginPage() {
       return;
     }
 
+    setOpeningDashboard(true);
     router.replace(safeNext(new URLSearchParams(window.location.search).get("next")));
     router.refresh();
   }
@@ -180,7 +186,7 @@ export default function LoginPage() {
                 type="submit"
                 disabled={busy || lockRemaining > 0}
               >
-                {busy ? "Signing in…" : "Sign in"}
+                <span aria-live="polite">{openingDashboard ? "Opening dashboard…" : busy ? "Signing in…" : "Sign in"}</span>
               </button>
               <p className="auth-message" aria-live="polite" role="alert">
                 {lockRemaining > 0
@@ -191,7 +197,7 @@ export default function LoginPage() {
             <div className="auth-links">
               <span>
                 Forgot your password?{" "}
-                <button type="button" onClick={() => switchView("forgot")}>
+                <button type="button" disabled={busy} onClick={() => switchView("forgot")}>
                   Reset it
                 </button>
               </span>
