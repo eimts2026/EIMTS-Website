@@ -23,6 +23,7 @@ const countrySuggestions = [
   "Malaysia",
   "Thailand",
   "Singapore",
+  "Hong Kong",
   "Seychelles",
   "Maldives",
   "Japan",
