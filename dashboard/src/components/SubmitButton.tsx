@@ -12,6 +12,7 @@ export function SubmitButton({ label, pendingLabel = "Saving…", className = "p
   const { pending } = useFormStatus();
   return (
     <button
+      aria-label={pending ? pendingLabel : label}
       {...props}
       className={`${className}${pending ? " action-pending" : ""}`}
       type="submit"

@@ -285,7 +285,8 @@ textarea:focus-visible,
   font-weight: 600;
 }
 
-.dashboard-header nav {
+.dashboard-header nav,
+.vacancy-statuses {
   display: flex;
   gap: 0.25rem;
   padding: 0.3rem;
@@ -294,7 +295,8 @@ textarea:focus-visible,
   background: var(--glass);
 }
 
-.dashboard-header nav a {
+.dashboard-header nav a,
+.vacancy-statuses button {
   padding: 0.42rem 0.95rem;
   border-radius: 999px;
   color: var(--muted);
@@ -303,12 +305,14 @@ textarea:focus-visible,
   transition: color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
 }
 
-.dashboard-header nav a:hover {
+.dashboard-header nav a:hover,
+.vacancy-statuses button:hover {
   color: var(--ink);
   background: rgba(255, 255, 255, 0.05);
 }
 
-.dashboard-header nav a.active {
+.dashboard-header nav a.active,
+.vacancy-statuses button[aria-pressed="true"] {
   color: var(--ink);
   background: rgba(255, 255, 255, 0.09);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
@@ -2093,11 +2097,13 @@ select option {
   background: rgba(243, 248, 244, 0.78);
 }
 
-:root[data-theme="light"] .dashboard-header nav a:hover {
+:root[data-theme="light"] .dashboard-header nav a:hover,
+:root[data-theme="light"] .vacancy-statuses button:hover {
   background: rgba(9, 32, 22, 0.05);
 }
 
-:root[data-theme="light"] .dashboard-header nav a.active {
+:root[data-theme="light"] .dashboard-header nav a.active,
+:root[data-theme="light"] .vacancy-statuses button[aria-pressed="true"] {
   background: rgba(255, 255, 255, 0.92);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9),
     0 1px 4px rgba(15, 40, 28, 0.12);
@@ -2312,4 +2318,76 @@ select.glass-select-native option { background: #121c16; color: #eef5f0; }
 .idle-session-dialog .primary-button {
   width: 100%;
   min-height: 48px;
+}
+
+/* Vacancy search and queue */
+.vacancy-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: .75rem;
+  margin-bottom: 1rem;
+}
+.vacancy-filters label { flex: 1 1 14rem; }
+.vacancy-filters input, .vacancy-filters select { width: 100%; }
+.mobile-more summary {
+  padding: .65rem 1rem;
+  border: 1px solid var(--hairline-strong);
+  background: var(--glass);
+  color: var(--ink);
+  border-radius: var(--radius-s);
+  cursor: pointer;
+  text-transform: capitalize;
+}
+.vacancy-statuses {
+  width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
+  margin-bottom: 1rem;
+}
+.vacancy-statuses button {
+  flex: none;
+  border: 0;
+  background: transparent;
+  text-transform: capitalize;
+  cursor: pointer;
+}
+.vacancy-statuses strong { margin-left: .35rem; }
+.vacancy-notice { padding: 1rem; background: var(--glass-2); border-radius: var(--radius-s); }
+.vacancy-notice a { text-decoration: underline; }
+.vacancy-dialog {
+  width: min(36rem, 92vw);
+  max-height: 85vh;
+  padding: 1.5rem;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-l);
+  color: var(--ink);
+  background: var(--canvas);
+}
+.vacancy-dialog::backdrop { background: rgba(0, 0, 0, .55); }
+.vacancy-dialog form { text-align: right; }
+.vacancy-dialog p { white-space: pre-line; }
+.mobile-more { display: none; }
+
+@media (max-width: 760px) {
+  .vacancy-list table, .vacancy-list tbody { display: block; }
+  .vacancy-list thead, .vacancy-list td:nth-child(n+4):nth-child(-n+6),
+  .vacancy-list .desktop-actions { display: none; }
+  .vacancy-list tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .65rem;
+    padding: 1rem;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .vacancy-list td { padding: 0; border: 0; overflow-wrap: anywhere; }
+  .vacancy-list td:first-child, .vacancy-list td:last-child { grid-column: 1 / -1; }
+  .vacancy-list .vacancy-preview > div { min-width: 0; }
+  .vacancy-list .row-actions { justify-content: start; align-items: start; flex-wrap: wrap; }
+  .vacancy-list .row-actions a, .vacancy-list .row-actions button,
+  .mobile-more summary { min-height: 44px; padding: .7rem .9rem; }
+  .mobile-more { display: block; }
+  .mobile-more p { white-space: normal; color: var(--muted); }
 }

@@ -2,6 +2,7 @@
 
 import { readJobCategories, type ProjectImageRecord } from "@eimts/database";
 import { revalidatePublicJobs } from "@/lib/revalidate-public-jobs";
+import { vacancyQuery } from "@/lib/vacancy-filters";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { colomboDayEnd, colomboDayStart } from "@/lib/dates";
@@ -137,7 +138,7 @@ export async function createJob(formData: FormData) {
   redirect("/");
 }
 
-export async function updateJob(id: string, formData: FormData) {
+export async function updateJob(id: string, filters: string, formData: FormData) {
   const { supabase } = await requireStaff();
   const { error } = await supabase
     .from("jobs")
@@ -147,20 +148,27 @@ export async function updateJob(id: string, formData: FormData) {
 
   await revalidatePublicJobs();
   revalidatePath("/");
-  redirect("/");
+  redirect("/" + vacancyQuery(new URLSearchParams(filters)));
 }
 
-export async function updateJobStatus(id: string, status: string) {
+export async function updateJobStatus(id: string, status: "published" | "paused") {
   const { supabase } = await requireStaff();
-  const { error } = await supabase
+  if (status !== "published" && status !== "paused") throw new Error("Invalid status.");
+  const { data, error } = await supabase
     .from("jobs")
     .update({
       status,
     })
-    .eq("id", id);
+    .eq("id", id)
+    .select("title,slug,expires_at")
+    .single();
   if (error) throw new Error(error.message);
   await revalidatePublicJobs();
   revalidatePath("/");
+  const publicUrl = status === "published" && (!data.expires_at || Date.parse(data.expires_at) > Date.now())
+    ? new URL("/foreign-job-vacancies/" + encodeURIComponent(data.slug) + "/", projectSiteOrigin).href
+    : null;
+  return { title: String(data.title), publicUrl };
 }
 
 export async function deleteJob(id: string): Promise<{ error: string } | null> {

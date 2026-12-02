@@ -1,12 +1,9 @@
-import { SubmitButton } from "@/components/SubmitButton";
+import { VacancyList, type Vacancy } from "@/components/VacancyList";
 import { requireRouteAccess } from "@/lib/require-route-access";
 import Link from "next/link";
-import type { JobRecord } from "@eimts/database";
 import { redirect } from "next/navigation";
 import { DashboardHeader } from "@/components/DashboardHeader";
-import { DeleteJobButton } from "@/components/DeleteJobButton";
 import { SetupRequired } from "@/components/SetupRequired";
-import { updateJobStatus } from "./actions";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { createClient } from "@/lib/supabase/server";
 
@@ -42,14 +39,11 @@ export default async function DashboardPage() {
     );
   }
 
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from("jobs")
-    .select("*")
+    .select("id,title,country,location,status,category,primary_category,urgent,image_url,published_at,updated_at,employment_type,summary,description,requirements,expires_at")
     .order("updated_at", { ascending: false });
-  const jobs = (data || []) as JobRecord[];
-  const publishedCount = jobs.filter((job) => job.status === "published").length;
-  const draftCount = jobs.filter((job) => job.status === "draft").length;
-
+  const jobs = (data || []) as Vacancy[];
   return (
     <div className="dashboard-shell">
       <DashboardHeader email={user.email || profile.full_name || "Staff"} />
@@ -67,115 +61,14 @@ export default async function DashboardPage() {
           )}
         </section>
 
-        <section className="metric-grid" aria-label="Job totals">
-          <article>
-            <span>Total vacancies</span>
-            <strong>{jobs.length}</strong>
-          </article>
-          <article>
-            <span>Published</span>
-            <strong>{publishedCount}</strong>
-          </article>
-          <article>
-            <span>Drafts</span>
-            <strong>{draftCount}</strong>
-          </article>
-        </section>
-
-        <section className="jobs-table-card">
-          <div className="table-heading">
-            <h2>All vacancies</h2>
-            <span>{jobs.length} records</span>
-          </div>
-          {jobs.length ? (
-            <div className="table-scroll">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Vacancy</th>
-                    <th>Location</th>
-                    <th>Status</th>
-                    <th>Published date</th>
-                    <th>Updated</th>
-                    <th>Urgency</th>
-                    <th>
-                      <span className="sr-only">Actions</span>
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {jobs.map((job) => (
-                    <tr key={job.id}>
-                      <td>
-                        <div className="vacancy-preview">{job.image_url && <img src={job.image_url} alt="" loading="lazy" />}<div><strong>{job.title}</strong><small>{job.primary_category ?? job.category}</small></div></div>
-                      </td>
-                      <td>{job.location || job.country}</td>
-                      <td>
-                        <span className={`status status-${job.status}`}>
-                          {job.status}
-                        </span>
-                      </td>
-                      <td>
-                        {job.published_at ? new Intl.DateTimeFormat("en-GB", {
-                          day: "2-digit",
-                          month: "short",
-                          year: "numeric",
-                          timeZone: "Asia/Colombo",
-                        }).format(new Date(job.published_at)) : "—"}
-                      </td>
-                      <td>
-                        {new Intl.DateTimeFormat("en-GB", {
-                          day: "2-digit",
-                          month: "short",
-                          year: "numeric",
-                          timeZone: "Asia/Colombo",
-                        }).format(new Date(job.updated_at))}
-                      </td>
-                      <td>
-                        <span
-                          className={`status ${job.urgent ? "status-urgent" : "status-standard"}`}
-                        >
-                          {job.urgent ? "Urgent" : "Standard"}
-                        </span>
-                      </td>
-                      <td>
-                        <div className="row-actions">
-                        <Link href={`/jobs/${job.id}`}>Edit</Link>
-                        {profile.role !== "viewer" && job.status !== "published" && (
-                          <form
-                            action={updateJobStatus.bind(
-                              null,
-                              job.id,
-                              "published",
-                            )}
-                          >
-                            <SubmitButton className="" label="Publish" pendingLabel="Publishing…" />
-                          </form>
-                        )}
-                        {profile.role !== "viewer" && job.status === "published" && (
-                          <form
-                            action={updateJobStatus.bind(null, job.id, "paused")}
-                          >
-                            <SubmitButton className="" label="Pause" pendingLabel="Pausing…" />
-                          </form>
-                        )}
-                        {profile.role === "admin" && (
-                          <DeleteJobButton id={job.id} title={job.title} />
-                        )}
-                        </div>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          ) : (
-            <div className="empty-state">
-              <h3>No vacancies yet</h3>
-              <p>Create the first vacancy and keep it as a draft until approved.</p>
-            </div>
-          )}
-        </section>
+        {error ? (
+          <section className="jobs-table-card empty-state" role="alert">
+            <h2>Couldn’t load vacancies</h2>
+            <a className="ghost-button" href="">Retry</a>
+          </section>
+        ) : (
+          <VacancyList jobs={jobs} role={profile.role} />
+        )}
       </main>
     </div>
   );
