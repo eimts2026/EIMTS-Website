@@ -130,3 +130,7 @@
 
 
 .employer-page [data-reveal] { opacity:1!important; transform:none!important; transition:none!important; }
+
+/* Keep the employer story on one continuous white canvas. */
+.employer-page, .employer-page .content-section, .employer-page .content-section.alt, .employer-page .employer-values, .employer-page .employer-inquiry { background:#fff; }
+.employer-page .content-section, .employer-page .employer-values, .employer-page .employer-inquiry { border-top:0; border-bottom:0; }
