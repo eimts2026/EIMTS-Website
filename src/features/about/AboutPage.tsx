@@ -82,7 +82,7 @@ export default function AboutPage() {
           <div><dt>Batticaloa branch</dt><dd><span>SLBFE licence no.</span>2169</dd></div>
           <div><dt>Kurunegala branch</dt><dd><span>SLBFE licence no.</span>2268</dd></div>
         </dl>
-        <a className="ei-about-verify" href="https://www.slbfe.lk/" target="_blank" rel="noreferrer">Check agency registration with SLBFE <span className="sr-only">(opens in a new tab)</span></a>
+        <a className="ei-about-verify" href="https://applications.slbfe.lk/feb/la/la_main.asp" target="_blank" rel="noreferrer">Check agency registration with SLBFE <span className="sr-only">(opens in a new tab)</span></a>
       </div>
     </section>
     <section className="ei-about-strengths" aria-labelledby="strengths-title">

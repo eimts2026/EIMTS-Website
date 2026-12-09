@@ -28,6 +28,12 @@ export default function Home({ hero, urgentJobs = [] }: { hero: HeroContent; urg
         <div className="hf-job-body"><p className="hf-eyebrow">{job.country && job.country !== job.location ? job.location + ", " + job.country : job.location}</p><h3>{job.title}</h3><div className="hf-job-meta"><span>{job.category}</span><span>{job.employmentType}</span></div><div className="hf-job-bottom"><small>{job.expiresAt ? <ApplicationDeadline date={job.expiresAt} /> : "View job details"}</small><span aria-hidden="true"><BootstrapIcon name="arrow-up-right" /></span></div></div>
       </Link>)}</div> : <div className="hf-empty"><div><h3>Your next opportunity starts here.</h3><p>No urgent vacancies are listed right now. Explore our current openings or speak with our team for guidance.</p></div></div>}
     </div></section>
+    <section className="hf-section" aria-labelledby="recruitment-guide-title"><div className="hf-shell">
+      <div className="hf-heading"><div><p className="hf-eyebrow">Recruitment guidance</p><h2 id="recruitment-guide-title">Overseas recruitment <em>from Sri Lanka.</em></h2></div><div>
+        <p>Emerald Isle Manpower &amp; Travel Services connects Sri Lankan job seekers with overseas employers. Our team supports candidate screening, recruitment coordination, documentation and travel guidance. Available roles and employment conditions depend on each employer and destination.</p>
+        <p><Link className="hf-link" href="/emerald-isle-manpower-faq/">Read our recruitment FAQ</Link>{" · "}<Link className="hf-link" href="/about-us-emerald-isle-manpower/#credentials-title">Check our licence details</Link></p>
+      </div></div>
+    </div></section>
     <ClientGlobe />
     <section className="hf-section hf-purpose" aria-labelledby="purpose-title"><div className="hf-shell">
       <div className="hf-heading"><div><p className="hf-eyebrow">What we stand for</p><h2 id="purpose-title">People at the heart.<br /><em>Purpose in every placement.</em></h2></div></div>

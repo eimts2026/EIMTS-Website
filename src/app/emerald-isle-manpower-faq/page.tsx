@@ -3,7 +3,7 @@ import { pageMetadata } from "@/lib/site";
 
 export const metadata = pageMetadata(
   "Emerald Isle Manpower FAQ",
-  "Answers about candidate accounts, passwords, CV uploads, profiles and foreign job applications.",
+  "Answers about overseas recruitment, verifying an agency with SLBFE, employer inquiries, job applications and candidate accounts.",
   "/emerald-isle-manpower-faq",
 );
 
