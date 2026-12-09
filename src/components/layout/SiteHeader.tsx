@@ -4,6 +4,11 @@ import { useState, useEffect, useRef } from "react";
 import { jobGroups } from "@eimts/database";
 import { gsap } from "gsap";
 
+import { menuLanguages } from "@/lib/menu-languages";
+
+import { LanguagePicker } from "./LanguagePicker";
+import { useLanguage } from "./SiteLanguage";
+
 const routes = {
   home: "/",
   about: "/about-us-emerald-isle-manpower/",
@@ -52,6 +57,8 @@ function JobMegaMenu({ onClose }: { onClose?: () => void }) {
 }
 
 export function SiteHeader() {
+  const { locale } = useLanguage();
+  const copy = menuLanguages[locale];
   const [isOpen, setIsOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
@@ -157,7 +164,7 @@ export function SiteHeader() {
         mobileToggleRef.current?.focus();
       }
     };
-    const desktop = window.matchMedia("(min-width: 1041px)");
+    const desktop = window.matchMedia(locale === "en-GB" ? "(min-width: 1041px)" : "(min-width: 1200px)");
     const closeOnDesktop = () => { if (desktop.matches) setIsMobileMenuOpen(false); };
     document.addEventListener("keydown", onKeyDown);
     desktop.addEventListener("change", closeOnDesktop);
@@ -167,12 +174,12 @@ export function SiteHeader() {
     };
   }, [isMobileMenuOpen]);
 
-  return <header ref={headerRef} className={"global-header" + (isHidden ? " is-hidden" : "")}>
+  return <header lang={locale} dir={locale === "he-IL" || locale === "ar-SA" ? "rtl" : "ltr"} ref={headerRef} className={"global-header" + (isHidden ? " is-hidden" : "")}>
     <div className="wide-container nav-shell">
       <a className="global-brand" href={routes.home} aria-label="Emerald Isle Manpower home"><img src="/assets/emerald-isle-logo.webp" width="214" height="55" alt="Emerald Isle Manpower" /></a>
       <nav className="top-nav" aria-label="Primary navigation">
-        <a href={routes.home}>Home</a>
-        <a href={routes.about}>About us</a>
+        <a href={routes.home}>{copy.home}</a>
+        <a href={routes.about}>{copy.about}</a>
         <div
           className={"nav-group jobs-nav-group" + (isOpen ? " is-open" : "")}
           ref={menuRef}
@@ -182,17 +189,18 @@ export function SiteHeader() {
           <a
             className="nav-group-trigger"
             href={routes.jobs}
-            aria-label="View all foreign job vacancies"
+            aria-label={copy.vacancies}
           >
-            Find jobs <Caret />
+            {copy.jobs} <Caret />
           </a>
           <JobMegaMenu />
         </div>
-        <a href={routes.employer}>Employer</a>
-        <a href={routes.projects}>Projects</a>
-        <a href={routes.blog}>Blogs</a>
-        <a href={routes.contact}>Contact us</a>
+        <a href={routes.employer}>{copy.employer}</a>
+        <a href={routes.projects}>{copy.projects}</a>
+        <a href={routes.blog}>{copy.blog}</a>
+        <a href={routes.contact}>{copy.contact}</a>
       </nav>
+      <LanguagePicker />
       <a className="register-pill" href="https://registration.emeraldislemanpower.com/">
         <span className="register-pill__icon-wrapper">
           <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" className="register-pill__icon-svg" width={10} height={10}>
@@ -202,27 +210,27 @@ export function SiteHeader() {
             <path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor" />
           </svg>
         </span>
-        Register now
+        {copy.register}
       </a>
       <div className={"global-mobile-menu" + (isMobileMenuOpen ? " is-open" : "")} ref={mobileMenuRef}
         onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node)) closeMobileMenu(); }}>
-        <button type="button" className="mobile-nav-toggle" ref={mobileToggleRef} onClick={toggleMobileMenu} aria-expanded={isMobileMenuOpen} aria-controls="mobile-navigation" aria-label={isMobileMenuOpen ? "Close navigation" : "Open navigation"}>
+        <button type="button" className="mobile-nav-toggle" ref={mobileToggleRef} onClick={toggleMobileMenu} aria-expanded={isMobileMenuOpen} aria-controls="mobile-navigation" aria-label={isMobileMenuOpen ? copy.close : copy.open}>
           <span className="mobile-menu-icon" aria-hidden="true"><span className="mobile-icon-line" /><span className="mobile-icon-line" /><span className="mobile-icon-line" /></span>
         </button>
         <nav id="mobile-navigation" aria-label="Mobile navigation" inert={!isMobileMenuOpen} onClick={(event) => { if ((event.target as Element).closest("a")) closeMobileMenu(); }}>
           <p className="mobile-nav-heading">Explore Emerald Isle</p>
-          <a href={routes.home}>Home</a>
-          <a href={routes.about}>About us</a>
+          <a href={routes.home}>{copy.home}</a>
+          <a href={routes.about}>{copy.about}</a>
           <details className="mobile-job-menu">
-            <summary>Find jobs <Caret /></summary>
-            <a className="mobile-all-jobs" href={routes.jobs}>All foreign vacancies</a>
+            <summary>{copy.jobs} <Caret /></summary>
+            <a className="mobile-all-jobs" href={routes.jobs}>{copy.vacancies}</a>
             {jobGroups.map((group) => <div className="mobile-job-group" key={group.title}><p><a href={categoryHref(group.title)}>{group.title}</a></p>{group.links.map((label) => <a href={categoryHref(label)} key={label}>{label}</a>)}</div>)}
           </details>
-          <a href={routes.employer}>Employers</a>
-          <a href={routes.projects}>Projects</a>
-          <a href={routes.blog}>Blogs</a>
-          <a href={routes.contact}>Contact us</a>
-          <a href="https://registration.emeraldislemanpower.com/">Register now</a>
+          <a href={routes.employer}>{copy.employer}</a>
+          <a href={routes.projects}>{copy.projects}</a>
+          <a href={routes.blog}>{copy.blog}</a>
+          <a href={routes.contact}>{copy.contact}</a>
+          <a href="https://registration.emeraldislemanpower.com/">{copy.register}</a>
         </nav>
       </div>
     </div>

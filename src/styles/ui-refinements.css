@@ -47,3 +47,26 @@ main>section,main>div>section,.global-footer-lead,.recruit-hero-top,.recruit-her
 .ei-scroll-cta:focus-visible{outline:3px solid var(--ei-amber);outline-offset:4px}
 @media(hover:hover) and (pointer:fine){.ei-scroll-cta:hover{transform:translateY(-2px)}.ei-scroll-cta:hover>span:last-child{transform:translateY(2px)}}
 @media(prefers-reduced-motion:reduce){.ei-scroll-cta,.ei-scroll-cta>span:last-child{transition:none!important}}
+
+.global-header .nav-shell { grid-template-columns: minmax(120px, 190px) minmax(0, 1fr) auto auto; gap: clamp(8px, 1vw, 18px); }
+.global-header[dir=rtl] .global-mobile-menu > nav { right: auto; left: 0; text-align: start; }
+@media (max-width: 1040px) {
+  .global-header .nav-shell { grid-template-columns: minmax(0, 1fr) auto auto; }
+}
+
+.language-picker { position: relative; color: #fff; font-size: 13px; white-space: nowrap; }
+.language-trigger { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.language-trigger[aria-expanded=true] { color: var(--ei-amber,#e6b351); }
+.language-options { position: absolute; z-index: 5; inset-inline-end: 0; top: calc(100% + 10px); width: 88px; max-height: min(55dvh,250px); overflow-y: auto; background: #f7f8f3; border: 1px solid #d8e1d9; box-shadow: 0 16px 40px #001c1840; border-radius: 16px; padding: 6px; }
+.language-options button { display: flex; align-items: center; gap: 8px; width: 100%; padding: 6px; min-height: 42px; border: 0; border-radius: 10px; background: transparent; color: #173d31; text-align: start; cursor: pointer; font: inherit; }
+.language-options button:focus-visible { background: #e7eee7; }
+.language-options button[aria-pressed=true] { background: #daeadf; }
+.language-trigger:focus-visible,.language-options button:focus-visible { outline: 2px solid #d5a63d; outline-offset: -2px; }
+.language-code { min-width: 28px; font-size: 11px; font-weight: 750; letter-spacing: .06em; }
+.language-flag { flex: none; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px #193b301a; }
+
+@media (min-width: 1041px) and (max-width: 1199px) {
+  .global-header:not([lang="en-GB"]) .nav-shell { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .global-header:not([lang="en-GB"]) :is(.top-nav, .register-pill) { display: none; }
+  .global-header:not([lang="en-GB"]) .global-mobile-menu { display: block; }
+}

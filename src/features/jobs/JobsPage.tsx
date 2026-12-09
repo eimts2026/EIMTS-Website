@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState, useTransition, type FormEvent, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { jobGroups } from "@eimts/database";
+import { useLanguage } from "@/components/layout/SiteLanguage";
 import Image from "next/image";
 import { emptyJobFilters, jobSearchParams, type JobFilters, type JobSearch, type JobSort } from "@/lib/job-search-params";
 import type { JobSearchResult } from "@/lib/job-search";
@@ -195,6 +196,7 @@ function SelectMenu({ label, name, value, options, onChange, icon, className = "
 }
 export default function JobsPage({ initialResult, search, loadError = "" }: { initialResult: JobSearchResult; search: JobSearch; loadError?: string }) {
   const router = useRouter();
+  const { locale, translate } = useLanguage();
   const [pending, startTransition] = useTransition();
   const [draft, setDraft] = useState<Filters>(search);
   const previous = useRef(new Map<string,string>());
@@ -203,6 +205,11 @@ export default function JobsPage({ initialResult, search, loadError = "" }: { in
   const dialogRef = useRef<HTMLDialogElement>(null);
   const jobs = initialResult.items;
   const visibleJobs = jobs;
+  const resultSummary = locale === "en-GB"
+    ? `${initialResult.total} ${initialResult.total === 1 ? "vacancy" : "vacancies"} · ${visibleJobs.length} on this page`
+    : translate("Vacancies: {total} · On this page: {count}")
+      .replace("{total}", initialResult.total.toLocaleString(locale))
+      .replace("{count}", visibleJobs.length.toLocaleString(locale));
   const sort = search.sort;
   const pageSize = search.pageSize;
   const locationOptions = [{value:"",label:"All locations"}, ...initialResult.locations.map(facet => ({value:facet.value,label:facet.value+" ("+facet.count+")"}))];
@@ -303,7 +310,7 @@ export default function JobsPage({ initialResult, search, loadError = "" }: { in
           <div>
             <p className="section-kicker">Current openings</p>
             <h2 id="jobs-results-title">Opportunities <span className="heading-accent">ready for you</span></h2>
-            <p aria-live="polite">{pending ? "Loading vacancies…" : `${initialResult.total} ${initialResult.total === 1 ? "vacancy" : "vacancies"} · ${visibleJobs.length} on this page`}</p>
+            <p aria-live="polite">{pending ? "Loading vacancies…" : resultSummary}</p>
           </div>
           <div className="jobs-results-controls">
             <SelectMenu

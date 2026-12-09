@@ -1,4 +1,5 @@
 "use client";
+import { useLanguage } from "@/components/layout/SiteLanguage";
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 
@@ -8,13 +9,15 @@ function Letter({ character, progress, start, end }: { character: string; progre
 }
 
 export function StoryScrollText({ paragraphs }: { paragraphs: string[] }) {
+  const { locale, translate } = useLanguage();
+  paragraphs = paragraphs.map(translate);
   const ref = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 100%", "end 50%"] });
   const total = paragraphs.reduce((count, paragraph) => count + Array.from(paragraph).length, 0);
   let position = 0;
   return <div ref={ref}>
-    {paragraphs.map((paragraph, paragraphIndex) => reducedMotion ? <p key={paragraphIndex}>{paragraph}</p> : <p key={paragraphIndex} aria-label={paragraph}>
+    {paragraphs.map((paragraph, paragraphIndex) => reducedMotion || /^ar-/.test(locale) ? <p key={paragraphIndex}>{paragraph}</p> : <p key={paragraphIndex} aria-label={paragraph}>
       <span aria-hidden="true">
         {paragraph.split(" ").map((word, wordIndex, words) => <span key={wordIndex} style={{ display: "inline-block", whiteSpace: "nowrap", marginRight: wordIndex < words.length - 1 ? "0.25em" : 0 }}>
           {Array.from(word).map((character, letterIndex) => {

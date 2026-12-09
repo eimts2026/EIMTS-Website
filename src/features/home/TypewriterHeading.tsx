@@ -1,8 +1,12 @@
 "use client";
+import { useLanguage } from "@/components/layout/SiteLanguage";
 
 import { useEffect, useState } from "react";
 
 export default function TypewriterHeading({ text, id = "home-title", accent, skeleton = false }: { text: string; id?: string; accent?: string; skeleton?: boolean }) {
+  const { locale, translate } = useLanguage();
+  text = translate(text);
+  accent = accent && translate(accent);
   const characters = Array.from(text);
   const [visible, setVisible] = useState(1);
   const [ready, setReady] = useState(!skeleton);
@@ -25,6 +29,8 @@ export default function TypewriterHeading({ text, id = "home-title", accent, ske
     }, delay);
     return () => window.clearInterval(timer);
   }, [text]);
+
+  if (/^ar-/.test(locale)) return <h1 id={id} className="hero-typewriter">{text}</h1>;
 
   let index = 0;
   const accentStart = accent ? text.indexOf(accent) : -1;

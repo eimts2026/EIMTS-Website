@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { SiteLanguage } from "@/components/layout/SiteLanguage";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { FloatingSocialLinks } from "@/components/layout/FloatingSocialLinks";
 import { ScrollReveal } from "@/components/layout/ScrollReveal";
@@ -82,9 +83,11 @@ export default function RootLayout({
           address: { "@type": "PostalAddress", streetAddress: "198 Galle Road", addressLocality: "Dehiwala-Mount Lavinia", postalCode: "10370", addressCountry: "LK" },
         }).replace(/</g, "\\u003c") }} />
         <SmoothScroll />
+        <SiteLanguage>
         <SiteHeader />
         {children}
         <SiteFooter />
+        </SiteLanguage>
         <FloatingSocialLinks />
         <ScrollReveal />
         <ScrollToTop />
