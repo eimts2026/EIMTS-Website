@@ -1,6 +1,7 @@
 import Link from "../../components/ui/Link";
 
 import { EmployerMotion } from "./EmployerMotion";
+import RecruitmentProcess from "./RecruitmentProcess";
 import EmployerLicenseViewer from "./EmployerLicenseViewer";
 import { AnimatedText } from "../../components/ui/AnimatedText";
 import BootstrapIcon from "../../components/ui/BootstrapIcon";
@@ -54,6 +55,7 @@ export default function EmployerPage() {
       </div>
     </section>
     <section className="content-section employer-proof" id="employer-proof"><div className="container split-layout"><div className="split-copy"><p className="section-kicker">Licensed recruitment partner</p><h2>Recruit flexibly. <span className="heading-accent">Grow with confidence.</span></h2><p>Since 1995, Emerald Isle has helped employers build dependable international teams across the GCC, Europe, Africa and Asia.</p><p>Our specialists cover hospitality, sales, finance, administration, HR, engineering, construction, automotive and transport—with compliance considered from the first brief.</p><div className="employer-proof-license"><strong>SLBFE 1162</strong><span>Licensed and accountable</span></div></div><div className="employer-proof-visual"><div className="employer-proof-image"><Image src="/assets/home-story/global-partnership.webp" alt="An international team discussing opportunities around a table" fill sizes="(max-width: 900px) 100vw, 50vw" quality={70} loading="lazy" /></div><div className="metric-card"><strong>30+ years</strong><span>of responsible recruitment</span></div></div></div></section>
+    <RecruitmentProcess />
     <section className="content-section alt employer-values" aria-labelledby="employer-values-title"><div className="container employer-values-layout"><div className="section-copy"><p className="section-kicker">Our values</p><h2 id="employer-values-title">Relationships <span className="heading-accent">that last</span></h2></div><div className="employer-values-list">{values.map(([title, body, icon], index) => <details name="employer-values" className="employer-value-detail" key={title} open={index === 0}><summary><ValueIcon type={icon} /><h3>{title}</h3><span aria-hidden="true">+</span></summary><p>{body}</p></details>)}</div></div></section>
     <section className="employer-partnership" aria-labelledby="partnership-title"><div className="container"><div className="employer-partnership-head"><div><p className="section-kicker">A better working relationship</p><h2 id="partnership-title">Partnership <span className="heading-accent heading-accent--dark">beyond placement</span></h2></div></div><div className="employer-principles">{partnershipPrinciples.map(([title, body, icon]) => <article className="employer-principle" key={title}><ValueIcon type={icon} /><div><h3>{title}</h3><p>{body}</p></div></article>)}</div></div></section>
     <section className="employer-inquiry" id="employer-inquiry" aria-labelledby="employer-inquiry-title">

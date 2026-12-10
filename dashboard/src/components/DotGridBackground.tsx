@@ -24,6 +24,7 @@ export function DotGridBackground() {
     const reduceMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
+    const lightTheme = document.documentElement.dataset.theme === "light";
     let width = 1;
     let height = 1;
     let dpr = 1;
@@ -57,11 +58,16 @@ export function DotGridBackground() {
           const pulse = reduceMotion
             ? 0.65
             : 0.46 + 0.54 * Math.sin(seconds * 2.25 - distance * 0.11 + noise * 8);
-          const opacity = (0.16 + noise * 0.34) * Math.max(0.24, pulse);
+          const opacity = (lightTheme ? 0.38 + noise * 0.42 : 0.16 + noise * 0.34)
+            * Math.max(0.24, pulse);
 
           drawingContext.fillStyle = noise > 0.88
-            ? `rgba(84, 230, 157, ${opacity * 1.55})`
-            : `rgba(224, 245, 233, ${opacity})`;
+            ? lightTheme
+              ? `rgba(7, 105, 61, ${opacity})`
+              : `rgba(84, 230, 157, ${opacity * 1.55})`
+            : lightTheme
+              ? `rgba(35, 91, 62, ${opacity})`
+              : `rgba(224, 245, 233, ${opacity})`;
           drawingContext.fillRect(
             column * gridSize + (gridSize - pixelSize) / 2,
             row * gridSize + (gridSize - pixelSize) / 2,

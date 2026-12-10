@@ -36,7 +36,7 @@ export default async function RootLayout({
 
         <IdleSessionGuard />
         {children}
-        <footer className="dashboard-footer"><span>All rights reserved — EmeraldIsle Man Power</span><span>Crafted with <span className="footer-rgb-heart" aria-label="love">❤️</span></span></footer>
+        <footer className="dashboard-footer" aria-label="Dashboard footer"><span>All rights reserved — EmeraldIsle Man Power</span><span>Crafted with <span className="footer-rgb-heart" aria-label="love">❤️</span></span></footer>
       </body>
     </html>
   );
