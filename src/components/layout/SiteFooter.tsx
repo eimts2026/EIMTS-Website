@@ -1,4 +1,5 @@
 import StickyFooter from "../ui/StickyFooter";
+import { Snowfall } from "../../../shared/seasonal/Snowfall";
 import BootstrapIcon from "../ui/BootstrapIcon";
 
 export function SiteFooter() {
@@ -27,6 +28,7 @@ export function SiteFooter() {
     </div>
     <div className="wide-container global-footer-bottom">
       <span>{new Date().getFullYear()} Emerald Isle. All rights reserved.</span>
+      <Snowfall />
     </div>
   </footer></StickyFooter>;
 }

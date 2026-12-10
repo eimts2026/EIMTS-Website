@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import { headers } from "next/headers";
 import { connection } from "next/server";
 import { IdleSessionGuard } from "@/components/IdleSessionGuard";
+import { Snowfall } from "../../../shared/seasonal/Snowfall";
 import "./styles.css";
 
 
@@ -36,7 +37,7 @@ export default async function RootLayout({
 
         <IdleSessionGuard />
         {children}
-        <footer className="dashboard-footer"><span>All rights reserved — EmeraldIsle Man Power</span><span>Crafted with <span className="footer-rgb-heart" aria-label="love">❤️</span></span></footer>
+        <footer className="dashboard-footer"><span>All rights reserved — EmeraldIsle Man Power</span><Snowfall /><span>Crafted with <span className="footer-rgb-heart" aria-label="love">❤️</span></span></footer>
       </body>
     </html>
   );

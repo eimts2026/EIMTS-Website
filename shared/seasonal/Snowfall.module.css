@@ -1,0 +1,49 @@
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: 12;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sky i {
+  position: absolute;
+  top: calc(-1 * var(--size));
+  width: var(--size);
+  height: var(--size);
+  background: url("./ice-crystal.webp") center / contain no-repeat;
+  opacity: .8;
+  filter: brightness(1.18) drop-shadow(0 0 1px rgb(220 245 255 / 55%));
+  animation: fall linear infinite;
+}
+
+.sky i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  mask: url("./ice-crystal.webp") center / contain no-repeat;
+  background: linear-gradient(110deg, transparent 43%, #e6faff99 48%, white 50%, transparent 57%)
+    100% 50% / 300% 100% no-repeat;
+  animation: glint 7s ease-in-out infinite;
+  animation-delay: inherit;
+}
+
+@keyframes glint {
+  0%, 75% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes fall {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(var(--drift), 50vh); }
+  100% { transform: translate(0, calc(100vh + var(--size))); }
+}
+
+@media (max-width: 700px) {
+  .sky i:nth-child(n+6) { display: none; }
+}
+
+@media print, (prefers-reduced-motion: reduce) {
+  .sky { display: none; }
+  .sky i, .sky i::after { animation: none; }
+}

@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { useChristmasSeason } from "../../../shared/seasonal/useChristmasSeason";
 import "./FloatingSocialLinks.css";
 type SocialName = "facebook" | "youtube" | "linkedin" | "instagram" | "whatsapp";
 
@@ -19,6 +20,7 @@ const socials: Array<{ name: SocialName; label: string; href: string }> = [
 ];
 
 export function FloatingSocialLinks() {
+  const inSeason = useChristmasSeason();
   const [open, setOpen] = useState(false);
   const [onDark, setOnDark] = useState(false);
   const [emiRevealed, setEmiRevealed] = useState(false);
@@ -99,7 +101,7 @@ export function FloatingSocialLinks() {
       }}
     >
       <span className="ei-whatsapp-bot-copy"><strong>Ask From Emi</strong></span>
-      <img className="ei-emi-avatar" src="/assets/emi-guide.webp" alt="EMI, your virtual recruitment guide" width="96" height="112" />
+      <img className="ei-emi-avatar" src={inSeason ? "/assets/emi-guide-christmas.webp" : "/assets/emi-guide.webp"} alt="EMI, your virtual recruitment guide" width="96" height="112" />
     </a>
     <aside className="ei-social-tabs" aria-label="Follow Emerald Isle">
       {socials.map((social) => <a className={`ei-social-link ei-social-link--${social.name}`} href={social.href} aria-label={`Emerald Isle on ${social.label}`} target="_blank" rel="noreferrer" key={social.name}><span>{social.label}</span><SocialIcon name={social.name} /></a>)}
