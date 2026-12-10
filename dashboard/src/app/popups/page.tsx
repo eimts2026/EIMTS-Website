@@ -35,18 +35,11 @@ export default async function PopupsPage() {
   if (!isSupabaseConfigured()) return <SetupRequired />;
   const supabase = await createClient();
   if (!supabase) return <SetupRequired />;
-  await requireRouteAccess("/popups");
+  const { user, profile } = await requireRouteAccess("/popups");
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) redirect("/login");
 
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("role")
-    .eq("id", user.id)
-    .single();
+
+
   const role = profile?.role || "viewer";
 
   const { data } = await supabase

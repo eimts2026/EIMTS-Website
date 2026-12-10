@@ -8,6 +8,7 @@ export async function requireRouteAccess(path: string) {
   if (!supabase) redirect("/login");
   const { data: { user }, error } = await supabase.auth.getUser();
   if (error || !user || user.is_anonymous) redirect(`/login?next=${encodeURIComponent(path)}`);
-  const { data: profile } = await supabase.from("profiles").select("role").eq("id", user.id).single();
+  const { data: profile } = await supabase.from("profiles").select("role,full_name").eq("id", user.id).single();
   if (!canAccessRoute(path, profile?.role)) redirect("/access-denied");
+  return { user, profile };
 }

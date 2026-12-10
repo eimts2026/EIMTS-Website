@@ -14,12 +14,9 @@ export default async function NewJobPage() {
   if (!isSupabaseConfigured()) return <SetupRequired />;
   const supabase = await createClient();
   if (!supabase) return <SetupRequired />;
-  await requireRouteAccess("/jobs/new");
+  const { user } = await requireRouteAccess("/jobs/new");
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) redirect("/login");
+
 
   return (
     <div className="dashboard-shell">

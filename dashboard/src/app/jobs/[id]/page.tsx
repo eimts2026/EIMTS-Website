@@ -22,12 +22,9 @@ export default async function EditJobPage({
   if (!isSupabaseConfigured()) return <SetupRequired />;
   const supabase = await createClient();
   if (!supabase) return <SetupRequired />;
-  await requireRouteAccess("/jobs/[id]");
+  const { user } = await requireRouteAccess("/jobs/[id]");
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) redirect("/login");
+
 
   const { id } = await params;
   const query = vacancyQuery(new URLSearchParams((await searchParams).filters));

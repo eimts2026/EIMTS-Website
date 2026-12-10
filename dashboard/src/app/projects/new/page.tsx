@@ -14,18 +14,11 @@ export default async function NewProjectPage() {
   if (!isSupabaseConfigured()) return <SetupRequired />;
   const supabase = await createClient();
   if (!supabase) return <SetupRequired />;
-  await requireRouteAccess("/projects/new");
+  const { user, profile } = await requireRouteAccess("/projects/new");
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) redirect("/login");
 
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("role")
-    .eq("id", user.id)
-    .single();
+
+
   if (profile?.role !== "admin") redirect("/projects");
 
   return (

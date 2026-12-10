@@ -19,12 +19,9 @@ export default async function EditPopupPage({
   if (!isSupabaseConfigured()) return <SetupRequired />;
   const supabase = await createClient();
   if (!supabase) return <SetupRequired />;
-  await requireRouteAccess("/popups/[id]");
+  const { user } = await requireRouteAccess("/popups/[id]");
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) redirect("/login");
+
 
   const { id } = await params;
   const { data } = await supabase

@@ -19,18 +19,11 @@ export default async function EditProjectPage({
   if (!isSupabaseConfigured()) return <SetupRequired />;
   const supabase = await createClient();
   if (!supabase) return <SetupRequired />;
-  await requireRouteAccess("/projects/[id]");
+  const { user, profile } = await requireRouteAccess("/projects/[id]");
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) redirect("/login");
 
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("role")
-    .eq("id", user.id)
-    .single();
+
+
   if (profile?.role !== "admin") redirect("/projects");
 
   const { id } = await params;

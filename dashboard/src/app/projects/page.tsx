@@ -21,18 +21,11 @@ export default async function ProjectsDashboardPage() {
   if (!isSupabaseConfigured()) return <SetupRequired />;
   const supabase = await createClient();
   if (!supabase) return <SetupRequired />;
-  await requireRouteAccess("/projects");
+  const { user, profile } = await requireRouteAccess("/projects");
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) redirect("/login");
 
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("full_name,role")
-    .eq("id", user.id)
-    .single();
+
+
   const isAdmin = profile?.role === "admin";
 
   const { data, error } = await supabase

@@ -14,18 +14,11 @@ export default async function DashboardPage() {
 
   const supabase = await createClient();
   if (!supabase) return <SetupRequired />;
-  await requireRouteAccess("/");
+  const { user, profile } = await requireRouteAccess("/");
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) redirect("/login");
 
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("full_name,role")
-    .eq("id", user.id)
-    .single();
+
+
 
   if (!profile || !["admin", "editor", "viewer"].includes(profile.role)) {
     return (

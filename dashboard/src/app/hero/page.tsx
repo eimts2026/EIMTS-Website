@@ -51,18 +51,11 @@ export default async function HeroSlidesPage() {
   if (!isSupabaseConfigured()) return <SetupRequired />;
   const supabase = await createClient();
   if (!supabase) return <SetupRequired />;
-  await requireRouteAccess("/hero");
+  const { user, profile } = await requireRouteAccess("/hero");
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) redirect("/login");
 
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("role")
-    .eq("id", user.id)
-    .single();
+
+
   const role = profile?.role || "viewer";
 
   const { data, error } = await supabase
