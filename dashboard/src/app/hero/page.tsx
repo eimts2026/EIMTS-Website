@@ -83,7 +83,7 @@ export default async function HeroSlidesPage() {
   return (
     <div className="dashboard-shell">
       <DashboardHeader email={user.email || "Staff"} />
-      <main className="dashboard-main">
+      <main className="dashboard-main dashboard-main-wide">
         <section className="dashboard-title">
           <div>
             <p className="eyebrow">Homepage</p>

@@ -493,7 +493,7 @@ textarea:focus-visible,
 
 /* Shared wide layout for project editing and media review. */
 .dashboard-main-wide {
-  width: min(1520px, 95vw);
+  width: min(1400px, 94vw);
 }
 
 .dashboard-title,
@@ -618,6 +618,7 @@ textarea:focus-visible,
 .hero-slides-table th:last-child,
 .hero-slides-table td:last-child { padding-right: 1.4rem; }
 .hero-slides-table td.row-actions { display: table-cell; }
+.hero-slides-table td.row-actions > :not(:first-child) { margin-left: 0.65rem; }
 .hero-slides-table td.row-actions form { display: inline-block; }
 .hero-slides-table td.row-actions a,
 .hero-slides-table td.row-actions button { padding-inline: 0.55rem; }
