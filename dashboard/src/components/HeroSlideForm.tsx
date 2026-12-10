@@ -27,22 +27,20 @@ export function HeroSlideForm({ action, slide }: Props) {
             />
           </label>
           <label className="full">
-            Headline *
+            Headline (optional)
             <input
               name="title"
               defaultValue={slide?.title}
               placeholder="e.g. Wishing you a peaceful Vesak from our family to yours."
-              required
             />
           </label>
           <label className="full">
-            Supporting sentence *
+            Supporting sentence (optional)
             <textarea
               name="copy"
               rows={3}
               defaultValue={slide?.copy}
               placeholder="One or two short sentences under the headline."
-              required
             />
           </label>
           <ImageDropzone

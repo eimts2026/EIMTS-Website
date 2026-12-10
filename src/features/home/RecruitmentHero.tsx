@@ -112,9 +112,9 @@ export default function RecruitmentHero({ hero }: { hero: HeroContent }) {
           <div className="recruit-hero-copy" aria-live={isPaused ? "polite" : "off"} aria-atomic="true">
             <div className="recruit-hero-title-entrance" key={`${activeIndex}-${activeSlide.title}`}>
               {activeSlide.kicker && <p className="recruit-hero-kicker">{activeSlide.kicker}</p>}
-              <TypewriterHeading text={activeSlide.title} accent="Cooking This Season?" />
+              {activeSlide.title && <TypewriterHeading text={activeSlide.title} accent="Cooking This Season?" />}
             </div>
-            <p className="recruit-hero-lead">{activeSlide.copy}</p>
+            {activeSlide.copy && <p className="recruit-hero-lead">{activeSlide.copy}</p>}
             <div className="recruit-hero-actions">
               <Link className="register-pill recruit-action-pill" href={primaryCtaHref} target={primaryCtaExternal ? "_blank" : undefined} rel={primaryCtaExternal ? "noopener noreferrer" : undefined}><span className="register-pill__icon-wrapper" aria-hidden="true"><BootstrapIcon name="arrow-up-right" className="register-pill__icon-svg" /><BootstrapIcon name="arrow-up-right" className="register-pill__icon-svg register-pill__icon-svg--copy" /></span>{activeSlide.ctaLabel || "Browse jobs"}</Link>
               <Link className="register-pill recruit-action-pill recruit-action-pill--employer" href={secondaryCtaHref} target={secondaryCtaExternal ? "_blank" : undefined} rel={secondaryCtaExternal ? "noopener noreferrer" : undefined}><span className="register-pill__icon-wrapper" aria-hidden="true"><BootstrapIcon name="arrow-up-right" className="register-pill__icon-svg" /><BootstrapIcon name="arrow-up-right" className="register-pill__icon-svg register-pill__icon-svg--copy" /></span>{activeSlide.cta2Label || "For Clients"}</Link>

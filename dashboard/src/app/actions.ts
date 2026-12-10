@@ -269,8 +269,8 @@ function heroSlidePayload(formData: FormData) {
 
   return {
     kicker: text(formData, "kicker") || null,
-    title: text(formData, "title"),
-    copy: text(formData, "copy"),
+    title: text(formData, "title") || "",
+    copy: text(formData, "copy") || "",
     image_url: imageUrl,
     cta_label: text(formData, "cta_label") || null,
     cta_url: heroButtonUrl(text(formData, "cta_url"), "Button link"),

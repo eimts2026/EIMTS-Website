@@ -119,7 +119,7 @@ export default async function HeroSlidesPage() {
             </div>
           ) : slides.length ? (
             <div className="table-scroll">
-              <table>
+              <table className="hero-slides-table">
                 <thead>
                   <tr>
                     <th>Slide</th>
@@ -146,8 +146,8 @@ export default async function HeroSlidesPage() {
                                   ? "Occasion takeover"
                                   : slide.kicker || "Rotation slide"}
                               </span>
-                              <strong>{slide.title}</strong>
-                              <p>{slide.copy}</p>
+                              {slide.title && <strong>{slide.title}</strong>}
+                              {slide.copy && <p>{slide.copy}</p>}
                               <div className="hero-slide-ctas">
                                 {slide.cta_label && (
                                   <span>
@@ -188,9 +188,13 @@ export default async function HeroSlidesPage() {
                           )}
                         </td>
                         <td>
-                          {slide.starts_at || slide.ends_at
-                            ? `${toColomboDateInput(slide.starts_at) || "Now"} → ${toColomboDateInput(slide.ends_at) || "No end"}`
-                            : "Always"}
+                          {slide.starts_at || slide.ends_at ? (
+                            <span className="hero-slide-schedule">
+                              <span>{toColomboDateInput(slide.starts_at) || "Now"}</span>
+                              <span aria-hidden="true">→</span>
+                              <span>{toColomboDateInput(slide.ends_at) || "No end"}</span>
+                            </span>
+                          ) : "Always"}
                         </td>
                         <td>
                           <span className={`status status-popup-${state}`}>
