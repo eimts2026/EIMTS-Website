@@ -1,7 +1,7 @@
 "use client";
 import { safeNavigationUrl } from "@/lib/safe-url";
 
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { PublicPopup } from "@/lib/popups";
 
 type Props = {
@@ -14,6 +14,21 @@ export function PromoPopup({ popups }: Props) {
   const hasImage = popups.length > 0;
   const linkUrl = safeNavigationUrl(popup?.link_url);
   const [open, setOpen] = useState(false);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const showPopup = open && !!popup?.image_url;
+
+  useLayoutEffect(() => {
+    const dialog = dialogRef.current;
+    if (!showPopup || !dialog) return;
+    const opener = document.activeElement;
+    dialog.showModal();
+    closeRef.current?.focus({ preventScroll: true });
+    return () => {
+      if (dialog.open) dialog.close();
+      if (opener instanceof HTMLElement && opener.isConnected) opener.focus({ preventScroll: true });
+    };
+  }, [showPopup]);
 
   useEffect(() => {
     if (!hasImage) return;
@@ -34,9 +49,8 @@ export function PromoPopup({ popups }: Props) {
   }
 
   useEffect(() => {
-    if (!open) return;
+    if (!showPopup) return;
     function onKey(event: KeyboardEvent) {
-      if (event.key === "Escape") setOpen(false);
       if (popups.length > 1 && event.key === "ArrowLeft") {
         event.preventDefault();
         move(-1);
@@ -48,9 +62,9 @@ export function PromoPopup({ popups }: Props) {
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open, popups.length]);
+  }, [showPopup, popups.length]);
 
-  if (!open || !hasImage || !popup?.image_url) return null;
+  if (!showPopup || !popup?.image_url) return null;
 
   const image = (
     <img
@@ -61,10 +75,11 @@ export function PromoPopup({ popups }: Props) {
   );
 
   return (
-    <div
+    <dialog
+      ref={dialogRef}
       className="promo-popup-overlay"
-      role="dialog"
       aria-modal="true"
+      onCancel={(event) => { event.preventDefault(); dismiss(); }}
       aria-label={`${popup.title || "Promotional popup"}, ${activeIndex + 1} of ${popups.length}`}
       onClick={(event) => {
         if (event.target === event.currentTarget) dismiss();
@@ -76,6 +91,7 @@ export function PromoPopup({ popups }: Props) {
           <button
             type="button"
             className="promo-popup-close"
+            ref={closeRef}
             aria-label="Close popup"
             onClick={dismiss}
           >
@@ -100,7 +116,13 @@ export function PromoPopup({ popups }: Props) {
         .promo-popup-overlay {
           position: fixed;
           inset: 0;
-          z-index: 999;
+          margin: 0;
+          border: 0;
+          width: 100%;
+          height: 100%;
+          max-width: none;
+          max-height: none;
+          box-sizing: border-box;
           display: grid;
           place-items: center;
           overflow-y: auto;
@@ -110,6 +132,8 @@ export function PromoPopup({ popups }: Props) {
           backdrop-filter: blur(8px);
           animation: promo-fade 0.3s ease both;
         }
+        .promo-popup-overlay:not([open]) { display: none; }
+        .promo-popup-overlay::backdrop { background: transparent; }
         .promo-popup-layout {
           display: grid;
           grid-template-columns: 48px minmax(0, 900px) 48px;
@@ -255,6 +279,6 @@ export function PromoPopup({ popups }: Props) {
           .promo-popup-arrow { transition: none; }
         }
       `}</style>
-    </div>
+    </dialog>
   );
 }

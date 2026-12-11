@@ -13,7 +13,7 @@ const steps = [
     ],
   },
   {
-    title: "Selection & Offer Letter",
+    title: "Candidate Sourcing & Screening",
     icon: "M16 10a6 6 0 1 1-12 0 6 6 0 0 1 12 0z M15 15l6 6",
     items: [
       "Database search, advertising campaigns, and trade-specific sourcing",
@@ -40,7 +40,7 @@ const steps = [
     ],
   },
   {
-    title: "Candidate Sourcing & Screening",
+    title: "Selection & Offer Letter",
     icon: "M4 3h13v6 M4 3v18h13 M7 7h6 M7 11h4 M12 15l7-7 2 2-7 7-3 1z",
     items: [
       "Client provides offer confirmation",
@@ -100,7 +100,7 @@ export default function RecruitmentProcess() {
               <h3>
                 <button type="button" aria-expanded={openStep === index} aria-controls={`process-items-${index}`}
                   onClick={() => setOpenStep(current => current === index ? null : index)}>
-                  {title}
+                  {title}<span className="process-toggle" aria-hidden="true">{openStep === index ? "−" : "+"}</span>
                 </button>
               </h3>
               <div className="process-reveal" inert={openStep !== index} aria-hidden={openStep !== index} id={`process-items-${index}`}><ul>{items.map(item => <li key={item}>{item}</li>)}</ul></div>

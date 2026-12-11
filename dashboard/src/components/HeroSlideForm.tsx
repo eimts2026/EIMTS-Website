@@ -1,6 +1,7 @@
 import type { HeroSlideRecord } from "@eimts/database";
 import { toColomboDateInput } from "@/lib/dates";
 import { ImageDropzone } from "./ImageDropzone";
+import { MediaUploadForm } from "./MediaUploadForm";
 import { SubmitButton } from "./SubmitButton";
 import { Toggle } from "./Toggle";
 
@@ -11,7 +12,7 @@ type Props = {
 
 export function HeroSlideForm({ action, slide }: Props) {
   return (
-    <form className="editor-form" action={action}>
+    <MediaUploadForm action={action}>
       <section className="form-section">
         <div>
           <p className="eyebrow">Slide details</p>
@@ -124,6 +125,6 @@ export function HeroSlideForm({ action, slide }: Props) {
           on an occasion post so it retires itself.
         </p>
       </aside>
-    </form>
+    </MediaUploadForm>
   );
 }

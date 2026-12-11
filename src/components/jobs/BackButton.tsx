@@ -1,5 +1,5 @@
-"use client";
+import Link from "next/link";
 
 export function BackButton() {
-  return <a href="#" onClick={(event) => { event.preventDefault(); window.history.back(); }}>← Back</a>;
+  return <Link href="/foreign-job-vacancies/">← Back to vacancies</Link>;
 }

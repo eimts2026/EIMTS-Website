@@ -6,6 +6,7 @@ import {
   uploadWebpImage,
 } from "@/lib/image-upload";
 import { createClient } from "@/lib/supabase/browser";
+import { useMediaUpload } from "./MediaUploadForm";
 
 type Props = {
   defaultUrl?: string | null;
@@ -28,8 +29,11 @@ export function ImageDropzone({
   const [result, setResult] = useState("");
   const [dragOver, setDragOver] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  const inFlight = useRef(false);
+  const mediaUpload = useMediaUpload();
 
   async function upload(file: File) {
+    if (inFlight.current) return;
     setError("");
     setResult("");
 
@@ -39,6 +43,8 @@ export function ImageDropzone({
       return;
     }
 
+    inFlight.current = true;
+    const completeUpload = mediaUpload?.beginUpload();
     setBusy(true);
     try {
       const uploaded = await uploadWebpImage({
@@ -58,12 +64,14 @@ export function ImageDropzone({
           : "The image could not be uploaded.",
       );
     } finally {
+      inFlight.current = false;
       setBusy(false);
+      completeUpload?.();
     }
   }
 
   function pickFile() {
-    inputRef.current?.click();
+    if (!inFlight.current) inputRef.current?.click();
   }
 
   return (
@@ -95,6 +103,7 @@ export function ImageDropzone({
         <div
           className={`dropzone${dragOver ? " dragover" : ""}`}
           role="button"
+          aria-disabled={busy}
           tabIndex={0}
           onClick={pickFile}
           onKeyDown={(event) => {

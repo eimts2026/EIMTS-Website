@@ -60,9 +60,11 @@ export function SiteHeader() {
   const { locale } = useLanguage();
   const copy = menuLanguages[locale];
   const [isOpen, setIsOpen] = useState(false);
+  const [jobsMenuDismissed, setJobsMenuDismissed] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const jobsTriggerRef = useRef<HTMLAnchorElement>(null);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
   const mobileToggleRef = useRef<HTMLButtonElement>(null);
   const headerRef = useRef<HTMLElement>(null);
@@ -159,9 +161,17 @@ export function SiteHeader() {
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && isMobileMenuOpen) {
+      if (event.key !== "Escape") return;
+      if (isMobileMenuOpen) {
         setIsMobileMenuOpen(false);
         mobileToggleRef.current?.focus();
+        return;
+      }
+      const focusInJobsMenu = !!menuRef.current?.contains(document.activeElement);
+      if (!jobsMenuDismissed && (isOpen || focusInJobsMenu)) {
+        setJobsMenuDismissed(true);
+        setIsOpen(false);
+        if (focusInJobsMenu) jobsTriggerRef.current?.focus({ preventScroll: true });
       }
     };
     const desktop = window.matchMedia(locale === "en-GB" ? "(min-width: 1041px)" : "(min-width: 1200px)");
@@ -172,7 +182,7 @@ export function SiteHeader() {
       document.removeEventListener("keydown", onKeyDown);
       desktop.removeEventListener("change", closeOnDesktop);
     };
-  }, [isMobileMenuOpen]);
+  }, [isMobileMenuOpen, isOpen, jobsMenuDismissed, locale]);
 
   return <header lang={locale} dir={locale === "he-IL" || locale === "ar-SA" ? "rtl" : "ltr"} ref={headerRef} className={"global-header" + (isHidden ? " is-hidden" : "")}>
     <div className="wide-container nav-shell">
@@ -181,13 +191,24 @@ export function SiteHeader() {
         <a href={routes.home}>{copy.home}</a>
         <a href={routes.about}>{copy.about}</a>
         <div
-          className={"nav-group jobs-nav-group" + (isOpen ? " is-open" : "")}
+          className={"nav-group jobs-nav-group" + (isOpen ? " is-open" : "") + (jobsMenuDismissed ? " is-dismissed" : "")}
           ref={menuRef}
-          onMouseEnter={() => setIsOpen(true)}
+          onMouseEnter={() => { setJobsMenuDismissed(false); setIsOpen(true); }}
           onMouseLeave={() => setIsOpen(false)}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setJobsMenuDismissed(false);
+          }}
+          onKeyDown={(event) => {
+            if (event.key === "ArrowDown" && event.target === jobsTriggerRef.current) {
+              event.preventDefault();
+              setJobsMenuDismissed(false);
+              setIsOpen(true);
+            }
+          }}
         >
           <a
             className="nav-group-trigger"
+            ref={jobsTriggerRef}
             href={routes.jobs}
             aria-label={copy.vacancies}
           >

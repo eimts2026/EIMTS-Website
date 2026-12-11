@@ -1,6 +1,7 @@
 import type { PopupRecord } from "@eimts/database";
 import { toColomboDateInput } from "@/lib/dates";
 import { ImageDropzone } from "./ImageDropzone";
+import { MediaUploadForm } from "./MediaUploadForm";
 import { SubmitButton } from "./SubmitButton";
 import { Toggle } from "./Toggle";
 
@@ -11,7 +12,7 @@ type Props = {
 
 export function PopupForm({ action, popup }: Props) {
   return (
-    <form className="editor-form" action={action}>
+    <MediaUploadForm action={action}>
       <section className="form-section">
         <div>
           <p className="eyebrow">Popup details</p>
@@ -80,6 +81,6 @@ export function PopupForm({ action, popup }: Props) {
           the public carousel.
         </p>
       </aside>
-    </form>
+    </MediaUploadForm>
   );
 }

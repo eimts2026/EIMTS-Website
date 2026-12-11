@@ -1,3 +1,4 @@
+import WhyPartner from "./WhyPartner";
 import type { HeroContent } from "../../lib/hero";
 import Link from "../../components/ui/Link";
 import type { Job } from "../jobs/JobsPage";
@@ -46,6 +47,7 @@ export default function Home({ hero, urgentJobs = [] }: { hero: HeroContent; urg
       <div className="hf-industries-grid">{industries.map(industry => <article className="hf-industry-card" key={industry.title}><span className="hf-industry-icon" aria-hidden="true"><i className={`hf-industry-icon--${industry.icon}`} /></span><h3>{industry.title}</h3><p>{industry.description}</p></article>)}</div>
       <div className="hf-industries-end"><span>Looking for your next role?</span><Link className="hf-link" href={jobsUrl}>Browse current vacancies <span aria-hidden="true"><BootstrapIcon name="arrow-up-right" /></span></Link></div>
     </div></section>
+    <WhyPartner />
     <section className="hf-section hf-testimonials" aria-labelledby="testimonial-title"><div className="hf-shell">
       <div className="hf-heading"><div><p className="hf-eyebrow">Client testimonials</p><h2 id="testimonial-title">Good partnerships.<br /><em>In their own words.</em></h2></div><p>The people and organisations behind the journeys we make possible.</p></div>
       <TestimonialsRail />

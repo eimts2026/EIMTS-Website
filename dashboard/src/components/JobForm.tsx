@@ -3,6 +3,7 @@ import { toColomboDateInput } from "@/lib/dates";
 import { JobCategoryFields } from "./JobCategoryFields";
 import { GlassSelect } from "./GlassSelect";
 import { ImageDropzone } from "./ImageDropzone";
+import { MediaUploadForm } from "./MediaUploadForm";
 import { SubmitButton } from "./SubmitButton";
 import { Toggle } from "./Toggle";
 
@@ -40,7 +41,7 @@ const currencies = ["LKR", "USD", "AED", "SAR", "QAR", "KWD", "BHD", "OMR", "TRY
 
 export function JobForm({ action, job }: Props) {
   return (
-    <form className="editor-form" action={action}>
+    <MediaUploadForm action={action}>
       <section className="form-section">
         <div>
           <p className="eyebrow">Vacancy details</p>
@@ -202,6 +203,6 @@ export function JobForm({ action, job }: Props) {
           Save as a draft first, then publish when the details are approved.
         </p>
       </aside>
-    </form>
+    </MediaUploadForm>
   );
 }

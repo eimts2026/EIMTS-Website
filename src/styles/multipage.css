@@ -29,11 +29,14 @@
   visibility: hidden;
   transition: opacity 0.25s var(--ei-ease), transform 0.25s var(--ei-ease), visibility 0.25s;
 }
-.jobs-nav-group:hover .jobs-mega-menu, .jobs-nav-group:focus-within .jobs-mega-menu, .jobs-nav-group.is-open .jobs-mega-menu {
+.jobs-nav-group:not(.is-dismissed):hover .jobs-mega-menu,
+.jobs-nav-group:not(.is-dismissed):focus-within .jobs-mega-menu,
+.jobs-nav-group.is-open:not(.is-dismissed) .jobs-mega-menu {
   opacity: 1;
   visibility: visible;
   transform: translateX(-50%) translateY(0);
 }
+.jobs-nav-group.is-dismissed .jobs-mega-menu { visibility: hidden; pointer-events: none; transition: none; }
 .jobs-mega-grid {
   display: grid;
   grid-template-columns: 1.15fr 1.15fr 1fr 0.9fr;
