@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { JobRecord, ProfileRole } from "@eimts/database";
 import { updateJobStatus } from "@/app/actions";
@@ -22,8 +22,18 @@ function date(value: string | null) {
   return value ? dateFormat.format(new Date(value)) : "—";
 }
 
-export function VacancyList({ jobs, role }: { jobs: Vacancy[]; role: ProfileRole }) {
+function pageHref(page: number, filters: { q?: string; country?: string; status?: string }) {
+  const params = new URLSearchParams();
+  if (filters.q) params.set("q", filters.q);
+  if (filters.country) params.set("country", filters.country);
+  if (filters.status) params.set("status", filters.status);
+  params.set("page", String(page));
+  return `/?${params.toString()}`;
+}
+
+export function VacancyList({ jobs, role, page, pageSize, totalJobs, totalPages, filters: initialFilters, statusCounts }: { jobs: Vacancy[]; role: ProfileRole; page: number; pageSize: number; totalJobs: number; totalPages: number; filters: { q?: string; country?: string; status?: string }; statusCounts: Record<string, number> }) {
   const search = useSearchParams();
+  const router = useRouter();
   const [query, setQuery] = useState(() => new URLSearchParams(search.toString()));
   useEffect(() => {
     const restore = () => setQuery(new URLSearchParams(window.location.search));
@@ -37,15 +47,12 @@ export function VacancyList({ jobs, role }: { jobs: Vacancy[]; role: ProfileRole
   const [notice, setNotice] = useState<{ message: string; url?: string | null } | null>(null);
   const [selected, setSelected] = useState<Vacancy | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
-  const countries = [...new Set(jobs.map(job => job.country).filter(Boolean))].sort();
-  const matching = jobs.filter(job =>
-    job.title.toLowerCase().includes(text.trim().toLowerCase()) && (!country || country === job.country)
-  );
-  const visible = matching.filter(job => !status || status === job.status);
-
+  const countries = [...new Set([...jobs.map(job => job.country).filter(Boolean), country])].filter(Boolean).sort();
+  const visible = jobs;
   function applyFilters(next: URLSearchParams) {
+    next.delete("page");
     setQuery(next);
-    window.history.replaceState(null, "", "/" + vacancyQuery(next));
+    router.replace("/" + vacancyQuery(next), { scroll: false });
   }
 
   function setFilter(key: string, value: string) {
@@ -88,7 +95,7 @@ export function VacancyList({ jobs, role }: { jobs: Vacancy[]; role: ProfileRole
     <div className="vacancy-statuses" role="group" aria-label="Filter by status">
       {["", ...vacancyStatuses].map(value =>
         <button key={value} aria-pressed={value === status} onClick={() => setFilter("status", value)}>
-          {value || "All"} <strong>{value ? matching.filter(job => job.status === value).length : matching.length}</strong>
+          {value || "All"} <strong>{value ? statusCounts[value] || 0 : Object.values(statusCounts).reduce((sum, count) => sum + count, 0)}</strong>
         </button>
       )}
     </div>
@@ -96,7 +103,7 @@ export function VacancyList({ jobs, role }: { jobs: Vacancy[]; role: ProfileRole
       {notice && <p className="vacancy-notice">{notice.message} {notice.url && <a href={notice.url} target="_blank" rel="noreferrer">View public listing</a>}</p>}
     </div>
     <section className="jobs-table-card vacancy-list">
-      <div className="table-heading"><h2>Vacancies</h2><span>{visible.length} of {jobs.length}</span></div>
+      <div className="table-heading"><h2>Vacancies</h2><span>{totalJobs === 0 ? "0 vacancies" : `Showing ${(page - 1) * pageSize + 1}–${Math.min(page * pageSize, totalJobs)} of ${totalJobs}`}</span></div>
       {visible.length ? <div className="table-scroll"><table>
         <thead><tr>{["Vacancy", "Location", "Status", "Published date", "Updated", "Urgency", "Actions"].map(label => <th key={label}>{label}</th>)}</tr></thead>
         <tbody>{visible.map(job => <tr key={job.id}>
@@ -123,7 +130,11 @@ export function VacancyList({ jobs, role }: { jobs: Vacancy[]; role: ProfileRole
         {!jobs.length && role !== "viewer" && <p>Create the first vacancy and keep it as a draft until approved.</p>}
       </div>}
     </section>
-    {role === "viewer" && <dialog className="vacancy-dialog" ref={dialog} aria-labelledby="vacancy-title">
+    {totalPages > 1 && <nav className="vacancy-pagination" aria-label="Vacancy pages">
+      <a aria-disabled={page <= 1} href={page <= 1 ? undefined : pageHref(page - 1, initialFilters)}>Previous</a>
+      <span>Page {page} of {totalPages}</span>
+      <a aria-disabled={page >= totalPages} href={page >= totalPages ? undefined : pageHref(page + 1, initialFilters)}>Next</a>
+    </nav>}    {role === "viewer" && <dialog className="vacancy-dialog" ref={dialog} aria-labelledby="vacancy-title">
       {selected && <>
         <form method="dialog"><button autoFocus className="ghost-button">Close</button></form>
         <h2 id="vacancy-title">{selected.title}</h2>

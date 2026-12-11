@@ -70,3 +70,4 @@
 .recruit-hero-background video.is-active{opacity:1}
 @media(max-width:760px){.recruit-hero-background video{object-position:68% center}}
 @media(prefers-reduced-motion:reduce){.recruit-hero-background video{display:none}}
+.recruit-hero-mobile-image video{display:block;width:100%;height:auto;max-height:46vh;object-fit:cover;border-radius:14px}

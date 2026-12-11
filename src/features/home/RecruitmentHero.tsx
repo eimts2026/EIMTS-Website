@@ -107,7 +107,20 @@ export default function RecruitmentHero({ hero }: { hero: HeroContent }) {
       </div>
       <div className="hf-shell">
         <div className="recruit-hero-mobile-image" aria-hidden="true">
-          <Image src={activeSlide.image} alt="" width={1672} height={941} sizes="100vw" quality={70} loading="lazy" style={{ width: "100%", height: "auto" }} />
+          {/\.(mp4|webm)(?:[?#]|$)/i.test(activeSlide.image) ? (
+            <video src={activeSlide.image} autoPlay muted loop playsInline preload="metadata" />
+          ) : (
+            <Image
+              src={activeSlide.image}
+              alt=""
+              width={1672}
+              height={941}
+              sizes="100vw"
+              quality={70}
+              loading="lazy"
+              unoptimized={/\.gif(?:[?#]|$)/i.test(activeSlide.image)}
+            />
+          )}
         </div>
         <div className="recruit-hero-grid">
           <div className="recruit-hero-copy" aria-live={isPaused ? "polite" : "off"} aria-atomic="true">
