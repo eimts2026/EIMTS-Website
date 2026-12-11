@@ -198,7 +198,7 @@ function popupPayload(formData: FormData) {
   const startsAt = text(formData, "starts_at");
   const endsAt = text(formData, "ends_at");
   const title = text(formData, "title") || "Promotional popup";
-  const imageUrl = text(formData, "image_url");
+  const imageUrl = text(formData, "motion_url") || text(formData, "image_url");
   const linkUrl = text(formData, "link_url");
 
   if (!imageUrl) throw new Error("Upload a WebP image for the popup.");
@@ -264,8 +264,8 @@ export async function deletePopup(id: string) {
 function heroSlidePayload(formData: FormData) {
   const startsAt = text(formData, "starts_at");
   const endsAt = text(formData, "ends_at");
-  const imageUrl = text(formData, "image_url");
-  if (!imageUrl) throw new Error("Add a background image for the slide.");
+  const imageUrl = text(formData, "motion_url") || text(formData, "image_url");
+  if (!imageUrl) throw new Error("Add an image, GIF or video for the slide.");
 
   return {
     kicker: text(formData, "kicker") || null,

@@ -1,6 +1,6 @@
 import type { HeroSlideRecord } from "@eimts/database";
 import { toColomboDateInput } from "@/lib/dates";
-import { ImageDropzone } from "./ImageDropzone";
+import { HeroMediaField } from "./HeroMediaField";
 import { MediaUploadForm } from "./MediaUploadForm";
 import { SubmitButton } from "./SubmitButton";
 import { Toggle } from "./Toggle";
@@ -44,13 +44,7 @@ export function HeroSlideForm({ action, slide }: Props) {
               placeholder="One or two short sentences under the headline."
             />
           </label>
-          <ImageDropzone
-            defaultUrl={slide?.image_url}
-            folder="hero"
-            label="Background image"
-            hint="Recommended size: 1920 × 1080 px · 16:9 landscape."
-            required
-          />
+          <HeroMediaField defaultUrl={slide?.image_url} />
           <label>
             Button label (optional)
             <input

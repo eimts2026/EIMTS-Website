@@ -20,18 +20,19 @@ export default function WhyPartner() {
   useEffect(() => {
     const section = sectionRef.current;
     if (!section || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const items = section.querySelectorAll<HTMLElement>(".home-partner-heading, li");
+    items.forEach(item => item.classList.add("partner-ready"));
     const observer = new IntersectionObserver(entries => {
-      entries.filter(entry => entry.isIntersecting).forEach((entry, index) => {
+      entries.forEach(entry => {
+        const item = entry.target as HTMLElement;
         if (entry.isIntersecting) {
-          (entry.target as HTMLElement).style.setProperty("--partner-delay", `${index * 110}ms`);
-          entry.target.classList.add("partner-visible");
-          observer.unobserve(entry.target);
+          item.classList.add("partner-visible");
+        } else if (entry.boundingClientRect.bottom < 0 || entry.boundingClientRect.top > window.innerHeight) {
+          item.classList.remove("partner-visible");
         }
       });
-    }, { threshold: 0.2, rootMargin: "0px 0px -8% 0px" });
-    const items = section.querySelectorAll(".home-partner-heading, li");
-    items.forEach(item => { item.classList.add("partner-ready"); observer.observe(item); });
-    return () => {
+    }, { threshold: 0.15, rootMargin: "0px 0px -5% 0px" });
+    items.forEach(item => observer.observe(item));    return () => {
       observer.disconnect();
       items.forEach(item => item.classList.remove("partner-ready"));
     };

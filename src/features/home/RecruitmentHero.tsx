@@ -91,10 +91,11 @@ export default function RecruitmentHero({ hero }: { hero: HeroContent }) {
     >
       <div className="recruit-hero-background" aria-hidden="true">
         {slides.map((slide, index) => (
-          <Image
+          /\.(mp4|webm)(?:[?#]|$)/i.test(slide.image) ? <video key={`${slide.image}-${index}`} className={index === activeIndex ? "is-active" : ""} src={slide.image} autoPlay muted loop playsInline preload={index === activeIndex ? "metadata" : "none"} aria-hidden="true" /> : <Image
             key={`${slide.image}-${index}`}
             className={index === activeIndex ? "is-active" : ""}
             src={slide.image}
+            unoptimized={/\.gif(?:[?#]|$)/i.test(slide.image)}
             alt=""
             fill
             sizes="100vw"
