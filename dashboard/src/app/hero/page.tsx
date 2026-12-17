@@ -39,7 +39,7 @@ const publicSiteOrigin = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://emeraldislemanpower.com"
 ).replace(/\/$/, "");
 
-function previewImageUrl(imageUrl: string) {
+function previewMediaUrl(imageUrl: string) {
   try {
     return new URL(imageUrl, `${publicSiteOrigin}/`).toString();
   } catch {
@@ -128,11 +128,16 @@ export default async function HeroSlidesPage() {
                   {slides.map((slide) => {
                     const state = slideState(slide);
                     const rotationIndex = rotationIds.indexOf(slide.id);
+                    const mediaUrl = previewMediaUrl(slide.image_url);
                     return (
                       <tr key={slide.id}>
                         <td>
                           <div className="hero-slide-preview">
-                            <img src={previewImageUrl(slide.image_url)} alt="" loading="lazy" />
+                            {/\.(mp4|webm)(?:[?#]|$)/i.test(mediaUrl) ? (
+                              <video src={mediaUrl} controls muted playsInline preload="metadata" aria-label="Hero slide video preview" />
+                            ) : (
+                              <img src={mediaUrl} alt="" loading="lazy" />
+                            )}
                             <div className="hero-slide-preview-copy">
                               <span className="hero-slide-kicker">
                                 {slide.is_takeover
