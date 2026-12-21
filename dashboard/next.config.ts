@@ -1,4 +1,6 @@
 import type { NextConfig } from "next";
+import { copyFileSync, mkdirSync } from "node:fs";
+import { PHASE_DEVELOPMENT_SERVER, PHASE_PRODUCTION_BUILD } from "next/constants";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
@@ -23,4 +25,11 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+export default function config(phase: string) {
+  if (phase === PHASE_DEVELOPMENT_SERVER || phase === PHASE_PRODUCTION_BUILD) {
+    mkdirSync("public/encoder", { recursive: true });
+    copyFileSync(require.resolve("@ffmpeg/core"), "public/encoder/ffmpeg-core.js");
+    copyFileSync(require.resolve("@ffmpeg/core/wasm"), "public/encoder/ffmpeg-core.wasm");
+  }
+  return nextConfig;
+}

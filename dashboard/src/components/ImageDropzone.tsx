@@ -33,7 +33,7 @@ export function ImageDropzone({
   const mediaUpload = useMediaUpload();
 
   async function upload(file: File) {
-    if (inFlight.current) return;
+    if (inFlight.current || (folder === "hero" && mediaUpload?.uploading)) return;
     setError("");
     setResult("");
 
@@ -55,7 +55,8 @@ export function ImageDropzone({
       });
       setUrl(uploaded.url);
       setResult(
-        `WebP ready — ${Math.max(1, Math.round(uploaded.storedBytes / 1024))} KB, ${uploaded.width} × ${uploaded.height}px.`,
+        `WebP ready — ${Math.max(1, Math.round(uploaded.storedBytes / 1024))} KB, ${uploaded.width} × ${uploaded.height}px.` +
+          (folder === "hero" && uploaded.storedBytes > 1_000_000 ? " Over 1 MB. Consider a smaller image." : ""),
       );
     } catch (uploadError) {
       setError(
