@@ -66,9 +66,17 @@ const fallbackSlides: HeroSlide[] = [
 
 const fallbackContent: HeroContent = { slides: fallbackSlides, takeover: false };
 
+function bannerSource(url: string) {
+  const prefix = process.env.NEXT_PUBLIC_SUPABASE_URL + "/storage/v1/object/public/hero-media/hero/";
+  if (!url.startsWith(prefix)) return url;
+  const file = url.slice(prefix.length);
+  if (file === "07dd519f-8032-4206-9d76-3d4872b2e55d.gif") return "/hero-07dd519f.mp4";
+  return /^optimized-[a-f0-9-]{36}\.mp4$/.test(file) ? "/banner/" + file : url;
+}
+
 function toSlide(row: HeroSlideRow): HeroSlide {
   return {
-    image: row.image_url,
+    image: bannerSource(row.image_url),
     kicker: row.kicker || "",
     title: row.title,
     copy: row.copy,

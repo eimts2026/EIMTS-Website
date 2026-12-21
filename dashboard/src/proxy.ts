@@ -10,6 +10,8 @@ export async function proxy(request: NextRequest) {
   const supabaseWebsocketOrigin = supabaseOrigin.replace(/^http/, "ws");
   const policy = [
     "default-src 'self'",
+    "worker-src 'self'",
+    `media-src 'self' ${supabaseOrigin}`,
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""}`,
     "script-src-attr 'none'",
     "style-src 'self' 'unsafe-inline'",
@@ -75,5 +77,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|banner-encoder\\.js$|encoder/ffmpeg-core\\.(?:js|wasm)$).*)"],
 };

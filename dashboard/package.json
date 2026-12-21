@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@eimts/database": "*",
+    "@ffmpeg/core": "^0.12.10",
     "@supabase/ssr": "latest",
     "@supabase/supabase-js": "latest",
     "next": "16.3.3",

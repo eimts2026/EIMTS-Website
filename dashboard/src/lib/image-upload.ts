@@ -141,6 +141,9 @@ export async function uploadWebpImage({
   file: File;
 }): Promise<UploadedWebp> {
   const converted = await convertImageToWebp(file);
+  if (folder === "hero" && converted.blob.size > 2_000_000) {
+    throw new Error("The optimized banner exceeds 2 MB. Choose a smaller image.");
+  }
   const safeFolder = folder
     .split("/")
     .map((part) => part.replace(/[^a-zA-Z0-9_-]/g, ""))

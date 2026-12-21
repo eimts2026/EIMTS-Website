@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
+import { encodeBanner } from "@/lib/banner-encoder";
 import { createClient } from "@/lib/supabase/browser";
 import { useMediaUpload } from "./MediaUploadForm";
 import { ImageDropzone } from "./ImageDropzone";
@@ -11,14 +12,13 @@ export function HeroMediaField({ defaultUrl }: Props) {
   const [url, setUrl] = useState(defaultUrl || "");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const inputRef = useRef<HTMLInputElement>(null);
+  const [status, setStatus] = useState("");
   const mediaUpload = useMediaUpload();
   const motion = /\.(gif|mp4|webm)(?:[?#]|$)/i.test(url);
 
   async function upload(file: File) {
-    const extensions: Record<string, string> = { "image/gif": "gif", "video/mp4": "mp4", "video/webm": "webm" };
-    const extension = extensions[file.type];
-    if (!extension || file.size > 25 * 1024 * 1024) {
+    setStatus("");
+    if (!["image/gif", "video/mp4", "video/webm"].includes(file.type) || !file.size || file.size > 25 * 1024 * 1024) {
       setError("Choose a GIF, MP4 or WebM file up to 25 MB.");
       return;
     }
@@ -31,15 +31,20 @@ export function HeroMediaField({ defaultUrl }: Props) {
     setError("");
     const complete = mediaUpload?.beginUpload();
     try {
-      const path = `hero/${crypto.randomUUID()}.${extension}`;
-      const { error: uploadError } = await supabase.storage.from("hero-media").upload(path, file, {
-        contentType: file.type,
+      setStatus("Optimizing animation on this device…");
+      const encoded = await encodeBanner(file);
+      setStatus("Uploading optimized banner…");
+      const path = `hero/optimized-${crypto.randomUUID()}.mp4`;
+      const { error: uploadError } = await supabase.storage.from("hero-media").upload(path, encoded, {
+        contentType: encoded.type,
         cacheControl: "31536000",
         upsert: false,
       });
       if (uploadError) throw uploadError;
+      setStatus(`Original ${(file.size / 1e6).toFixed(2)} MB · Optimized ${(encoded.size / 1e6).toFixed(2)} MB${encoded.size > 1000000 ? " · Over 1 MB. Consider a shorter clip." : ""}`);
       setUrl(supabase.storage.from("hero-media").getPublicUrl(path).data.publicUrl);
     } catch (caught) {
+      setStatus("");
       setError(caught instanceof Error ? caught.message : "Upload failed.");
     } finally {
       setBusy(false);
@@ -49,15 +54,16 @@ export function HeroMediaField({ defaultUrl }: Props) {
 
   return (
     <div className="full">
-      <ImageDropzone defaultUrl={motion ? "" : url} folder="hero" label="Background image" hint="JPG, PNG or WebP. Use the motion upload below for animated media." required={!motion} />
+      {!motion && <ImageDropzone defaultUrl={url} folder="hero" label="Background image" hint="JPG, PNG or WebP. Use the motion upload below for animated media." required />}
       <label className="full">
-        Animated GIF or video (optional)
-        <input ref={inputRef} type="file" accept="image/gif,video/mp4,video/webm" disabled={busy}
+        Animated GIF or video (up to 25 MB, converted to silent MP4)
+        <input type="file" accept="image/gif,video/mp4,video/webm" disabled={busy || mediaUpload?.uploading}
           onChange={event => { const file = event.target.files?.[0]; if (file) void upload(file); event.target.value = ""; }} />
       </label>
+      <small role="status">{status}</small>
       {motion && <div className="dropzone-preview">
         {url.match(/\.gif(?:[?#]|$)/i) ? <img src={url} alt="Animated hero preview" /> : <video src={url} controls muted playsInline />}
-        <button type="button" onClick={() => setUrl("")}>Remove animation</button>
+        <button type="button" disabled={busy} onClick={() => { setUrl(""); setStatus(""); }}>Remove animation</button>
       </div>}
       <input type="hidden" name="motion_url" value={motion ? url : ""} />
       {error && <p className="form-message">{error}</p>}
