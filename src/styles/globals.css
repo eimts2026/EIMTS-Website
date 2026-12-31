@@ -1248,7 +1248,7 @@ body{overflow-x:hidden;background:var(--ei-neutral);color:var(--ei-ink)}
 @media(prefers-reduced-motion:reduce){.global-header{transition:none!important}}
 /* Employer credibility hero */
 .employer-hero{position:relative;min-height:84svh;display:flex;align-items:center;overflow:hidden;padding:clamp(140px,15vh,160px) 0 clamp(60px,8vh,84px);background:var(--ei-deep);color:#fff;isolation:isolate}
-.employer-hero:before{content:"";position:absolute;z-index:-2;inset:0;background:linear-gradient(90deg,rgba(3,39,31,.98) 0%,rgba(3,39,31,.91) 48%,rgba(3,39,31,.55) 100%),url("/assets/hero-employer-partnership.webp") center/cover no-repeat;filter:saturate(.78)}
+.employer-hero:before{content:"";position:absolute;z-index:-2;inset:0;background:linear-gradient(90deg,rgba(3,39,31,.98) 0%,rgba(3,39,31,.91) 48%,rgba(3,39,31,.55) 100%),url("/assets/employer-handshake.webp") center/cover no-repeat;filter:saturate(.78)}
 .employer-hero:after{content:"";position:absolute;z-index:-1;width:44vw;height:44vw;min-width:520px;min-height:520px;right:-15vw;bottom:-26vw;border:1px solid rgba(243,184,75,.3);border-radius:50%}
 .employer-hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(430px,.92fr);align-items:center;gap:clamp(54px,8vw,120px)}
 .employer-hero-copy{max-width:760px}

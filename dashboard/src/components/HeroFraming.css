@@ -1,0 +1,23 @@
+.hero-editor { margin-block:24px; border-block:1px solid #80808044; padding-block:18px; min-width:0 }
+.hero-editor > p { font-size:13px; line-height:1.5; margin:10px 0 16px }
+.hero-editor button { cursor:pointer }
+.hero-editor .hero-focus { display:block; position:relative; padding:0; margin:16px auto; border:none; cursor:crosshair; max-width:100%; background:none }
+.hero-focus img { display:block; width:auto; max-width:100%; max-height:180px }
+.hero-focus i { position:absolute; transform:translate(-50%,-50%); width:22px; height:22px; border-radius:50%; border:3px solid white; box-shadow:0 0 0 2px #06543f; background:#00795c80 }
+.hero-tools,.hero-frames { display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-block:14px; font-size:13px }
+.hero-tools b { margin-right:auto }
+.hero-tools button,.hero-frames button { background:transparent; color:inherit; border:1px solid #80808066; padding:7px 10px; font-size:12px; border-radius:8px }
+.hero-frames button[aria-pressed=true] { color:white; background:#076249 }
+.hero-stage { padding:14px; background:#102a23; border-radius:12px }
+.hero-screen { margin:auto; container-type:inline-size; position:relative; overflow:hidden; touch-action:none; cursor:grab; user-select:none }
+.hero-screen:active { cursor:grabbing }
+.hero-screen > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover }
+.hero-guide { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; padding:0 44% 0 6%; color:white; background:linear-gradient(90deg,#03181280,#03181229); font:1.25cqw/1.4 sans-serif; gap:1cqw; overflow-wrap:anywhere }
+.hero-guide strong { font-size:4.8cqw; line-height:1.06; color:white }
+.hero-guide.narrow { padding:0 6%; font-size:4cqw; gap:4cqw; background:linear-gradient(90deg,#031812c7,#03181280) }
+.hero-guide.narrow strong { font-size:9cqw }
+.hero-guide span { display:inline-block; border-radius:99px; padding:.7em 1em; margin:.3em; background:white; color:#153e32 }
+.hero-guide.narrow span { display:table }
+.hero-editor > label { display:grid; grid-template-columns:80px minmax(0,1fr) 50px; align-items:center; gap:8px; font-size:13px }
+.hero-editor input[type=range] { min-width:0; width:100%; padding:0; accent-color:#077554; box-shadow:none }
+.hero-editor > .dropzone-field { margin-block:18px }

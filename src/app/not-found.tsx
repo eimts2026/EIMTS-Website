@@ -1,5 +1,3 @@
-import "./not-found.css";
-
 export default function NotFound() {
   return (
     <main id="main" className="not-found-page">

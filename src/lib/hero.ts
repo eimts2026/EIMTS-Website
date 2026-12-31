@@ -1,7 +1,9 @@
+import { decodeHero, type Framing } from "../../shared/hero-framing";
 import { createClient } from "@supabase/supabase-js";
 
 export type HeroSlide = {
   image: string;
+  framing?: Framing;
   kicker: string;
   title: string;
   copy: string;
@@ -75,8 +77,10 @@ function bannerSource(url: string) {
 }
 
 function toSlide(row: HeroSlideRow): HeroSlide {
+  const { url, framing } = decodeHero(row.image_url);
   return {
-    image: bannerSource(row.image_url),
+    framing,
+    image: bannerSource(url),
     kicker: row.kicker || "",
     title: row.title,
     copy: row.copy,

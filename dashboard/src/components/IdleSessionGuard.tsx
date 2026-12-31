@@ -22,6 +22,8 @@ export function IdleSessionGuard() {
   const [secondsRemaining, setSecondsRemaining] = useState<number | null>(null);
 
   useEffect(() => {
+    // The recovery page must consume its own URL before normal session checks.
+    if (pathname === "/reset-password") return;
     const supabase = createClient();
     if (!supabase) return;
 

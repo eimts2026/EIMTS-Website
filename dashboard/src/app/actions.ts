@@ -1,5 +1,6 @@
 "use server";
 
+import { encodeHero } from "../../../shared/hero-framing";
 import { readJobCategories, type ProjectImageRecord } from "@eimts/database";
 import { revalidatePublicJobs } from "@/lib/revalidate-public-jobs";
 import { vacancyQuery } from "@/lib/vacancy-filters";
@@ -271,7 +272,7 @@ function heroSlidePayload(formData: FormData) {
     kicker: text(formData, "kicker") || null,
     title: text(formData, "title") || "",
     copy: text(formData, "copy") || "",
-    image_url: imageUrl,
+    image_url: encodeHero(imageUrl, text(formData, "framing")),
     cta_label: text(formData, "cta_label") || null,
     cta_url: heroButtonUrl(text(formData, "cta_url"), "Button link"),
     cta2_label: text(formData, "cta2_label") || null,

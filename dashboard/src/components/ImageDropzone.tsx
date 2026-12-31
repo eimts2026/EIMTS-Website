@@ -13,6 +13,8 @@ type Props = {
   folder?: string;
   label?: string;
   hint?: string;
+  fieldName?: string;
+  onUrl?: (url: string) => void;
   required?: boolean;
 };
 
@@ -21,7 +23,7 @@ export function ImageDropzone({
   folder = "covers",
   label = "Job image",
   hint = "JPG, PNG or WebP — converted to an optimized WebP before upload.",
-  required,
+  fieldName = "image_url", onUrl, required,
 }: Props) {
   const [url, setUrl] = useState(defaultUrl || "");
   const [busy, setBusy] = useState(false);
@@ -54,6 +56,7 @@ export function ImageDropzone({
         file,
       });
       setUrl(uploaded.url);
+      onUrl?.(uploaded.url);
       setResult(
         `WebP ready — ${Math.max(1, Math.round(uploaded.storedBytes / 1024))} KB, ${uploaded.width} × ${uploaded.height}px.` +
           (folder === "hero" && uploaded.storedBytes > 1_000_000 ? " Over 1 MB. Consider a smaller image." : ""),
@@ -83,19 +86,19 @@ export function ImageDropzone({
       <input
         className="sr-only"
         tabIndex={-1}
-        name="image_url"
+        name={fieldName}
         value={url}
         onChange={() => {}}
         required={required}
       />
       {url ? (
         <div className="dropzone-preview">
-          <img src={url} alt={`${label} preview`} />
+          <img src={folder === "hero" && url.startsWith("/") ? (process.env.NEXT_PUBLIC_SITE_URL || "https://emeraldislemanpower.com") + url : url} alt={`${label} preview`} />
           <div className="dropzone-preview-actions">
             <button type="button" onClick={pickFile} disabled={busy}>
               {busy ? "Uploading…" : "Replace image"}
             </button>
-            <button type="button" onClick={() => setUrl("")} disabled={busy}>
+            <button type="button" onClick={() => { setUrl(""); onUrl?.(""); setResult(""); }} disabled={busy}>
               Remove
             </button>
           </div>

@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { decodeHero } from "../../../shared/hero-framing";
+import { HeroFraming } from "./HeroFraming";
 import { encodeBanner } from "@/lib/banner-encoder";
 import { createClient } from "@/lib/supabase/browser";
 import { useMediaUpload } from "./MediaUploadForm";
@@ -9,7 +11,8 @@ import { ImageDropzone } from "./ImageDropzone";
 type Props = { defaultUrl?: string | null };
 
 export function HeroMediaField({ defaultUrl }: Props) {
-  const [url, setUrl] = useState(defaultUrl || "");
+  const initial = decodeHero(defaultUrl || "");
+  const [url, setUrl] = useState(initial.url);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [status, setStatus] = useState("");
@@ -54,7 +57,8 @@ export function HeroMediaField({ defaultUrl }: Props) {
 
   return (
     <div className="full">
-      {!motion && <ImageDropzone defaultUrl={url} folder="hero" label="Background image" hint="JPG, PNG or WebP. Use the motion upload below for animated media." required />}
+      {!motion && <ImageDropzone onUrl={setUrl} defaultUrl={url} folder="hero" label="Background image" hint="JPG, PNG or WebP. Use the motion upload below for animated media." required />}
+      {!motion && url && <HeroFraming key={url} url={url} legacy={url === initial.url && !initial.framing} initial={url === initial.url ? initial.framing : undefined} />}
       <label className="full">
         Animated GIF or video (up to 25 MB, converted to silent MP4)
         <input type="file" accept="image/gif,video/mp4,video/webm" disabled={busy || mediaUpload?.uploading}

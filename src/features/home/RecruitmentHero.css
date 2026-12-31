@@ -69,3 +69,30 @@
 .recruit-hero-background video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;transition:opacity .9s ease}
 .recruit-hero-background video.is-active{opacity:1}
 @media(max-width:760px){.recruit-hero-background video{object-position:68% center}}
+
+.recruit-hero-background { overflow: hidden }
+.recruit-hero-background picture { position:absolute; inset:0; --pos: var(--position5, center); --scale: var(--zoom5, 1) }
+@media (min-aspect-ratio: 2/1) {
+  .recruit-hero-background picture { --pos: var(--position6, center); --scale: var(--zoom6, 1) }
+}
+@media (max-aspect-ratio: 17/10) {
+  .recruit-hero-background picture { --pos: var(--position4, center); --scale: var(--zoom4, 1) }
+}
+@media (max-aspect-ratio: 3/2) {
+  .recruit-hero-background picture { --pos: var(--position3, center); --scale: var(--zoom3, 1) }
+}
+@media (max-aspect-ratio: 1/1) {
+  .recruit-hero-background picture { --pos: var(--position2, 68% center); --scale: var(--zoom2, 1) }
+}
+@media (max-aspect-ratio: 13/20) {
+  .recruit-hero-background picture { --pos: var(--position1, 68% center); --scale: var(--zoom1, 1) }
+}
+@media (max-aspect-ratio: 9/20) {
+  .recruit-hero-background picture { --pos: var(--position0, 68% center); --scale: var(--zoom0, 1) }
+}
+.recruit-hero-background picture[style] img {
+  object-position: var(--pos);
+  transform-origin: var(--pos);
+  transform: scale(var(--scale));
+}
+

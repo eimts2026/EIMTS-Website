@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { createClient } from "@supabase/supabase-js";
 import { useRouter } from "next/navigation";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
+import { cropAt, frames, portraitMedia, type Framing } from "../../../shared/hero-framing";
 import type { HeroContent } from "@/lib/hero";
 import Link from "@/components/ui/Link";
 import BootstrapIcon from "@/components/ui/BootstrapIcon";
@@ -11,6 +12,23 @@ import CountUp from "./CountUp";
 import TypewriterHeading from "./TypewriterHeading";
 import { complianceYears } from "./complianceYears";
 import "./RecruitmentHero.css";
+
+function PortraitSource({ src }: { src: string }) {
+  const { srcSet, sizes } = getImageProps({
+    src, alt: "", fill: true, sizes: "max(100vw, 60svh)", quality: 78,
+  }).props;
+  return <source media={portraitMedia} srcSet={srcSet} sizes={sizes} />;
+}
+
+function framingStyle(settings: Framing) {
+  const style: Record<string, string> = {};
+  frames.forEach((_, i) => {
+    const { x, y, zoom } = cropAt(settings, i);
+    style["--position" + i] = x + "% " + y + "%";
+    style["--zoom" + i] = String(zoom);
+  });
+  return style;
+}
 
 const ROTATE_EVERY_MS = 7500;
 let heroRealtimeClient: ReturnType<typeof createClient> | null = null;
@@ -117,18 +135,20 @@ export default function RecruitmentHero({ hero }: { hero: HeroContent }) {
               muted loop playsInline preload="metadata"
               ref={playBanner}
             />
-          ) : <Image
-            key={`${slide.image}-${index}`}
-            className={index === activeIndex ? "is-active" : ""}
-            src={slide.image}
-            unoptimized={/\.gif(?:[?#]|$)/i.test(slide.image)}
-            alt=""
-            fill
-            sizes="100vw"
-            quality={78}
-            loading={index === 0 ? "eager" : "lazy"}
-            fetchPriority={index === 0 ? "high" : "auto"}
-          />
+          ) : <picture key={`${slide.image}-${index}`} style={slide.framing && framingStyle(slide.framing)}>
+            {slide.framing?.mobile && <PortraitSource src={slide.framing.mobile} />}
+            <Image
+              className={index === activeIndex ? "is-active" : ""}
+              src={slide.image}
+              unoptimized={/\.gif(?:[?#]|$)/i.test(slide.image)}
+              alt=""
+              fill
+              sizes={slide.framing ? "max(100vw, 150svh)" : "100vw"}
+              quality={78}
+              loading={index === 0 ? "eager" : "lazy"}
+              fetchPriority={index === 0 ? "high" : "auto"}
+            />
+          </picture>
         ))}
       </div>
       <div className="hf-shell">
